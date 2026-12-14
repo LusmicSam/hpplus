@@ -1,0 +1,61 @@
+{
+  "name": "hpplus",
+  "version": "0.1.0",
+  "description": "hp+: a compact page format for LLMs. The model writes short indented lines and widget calls; a deterministic renderer builds the static HTML. About half the output tokens of writing the HTML.",
+  "type": "module",
+  "license": "MIT",
+  "author": "LusmicSam",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LusmicSam/hpplus.git"
+  },
+  "homepage": "https://github.com/LusmicSam/hpplus#readme",
+  "bugs": {
+    "url": "https://github.com/LusmicSam/hpplus/issues"
+  },
+  "keywords": [
+    "llm",
+    "html",
+    "claude",
+    "tokens",
+    "renderer",
+    "page-builder",
+    "mcp",
+    "format"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "hpplus": "dist/hpplus.cjs",
+    "hpplus-mcp": "dist/hpplus-mcp.cjs"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "docs/FORMAT.md"
+  ],
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "chat": "tsx src/chat/server.ts",
+    "render": "tsx src/cli.ts",
+    "examples": "tsx scripts/examples.ts"
+  },
+  "dependencies": {
+    "htmlparser2": "^12.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

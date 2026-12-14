@@ -1,0 +1,14 @@
+@component cta-band
+@about A full-width call to action near the end of a page: title, one line, one button.
+@args title|text|button|button link
+@use +cta-band Ready to try it?|Free for 30 days, no card needed.|Start now|#signup
+@css
+.cta-band{background:var(--accent);color:#fff;border-radius:var(--radius);padding:40px 32px;text-align:center;margin:28px 0}
+.cta-band h2{color:#fff}.cta-band p{opacity:.9}.cta-band .btn{background:#fff;color:var(--accent)}
+@end
+@macro cta-band
+.cta-band.rv
+ h2 $1
+ p $2
+ a.btn[href="$4"] $3
+@end

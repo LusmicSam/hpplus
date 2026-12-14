@@ -1,0 +1,51 @@
+@title Tidepool — shared notes for small teams
+@css
+:root{--accent:#0f766e;--c1:#0f766e;--c2:#f59e0b;--display:"Iowan Old Style",Georgia,serif}
+.hero{background:radial-gradient(1200px 400px at 70% -10%,#ccfbf1,transparent),var(--bg)}
+.hero h1{font-family:var(--display);letter-spacing:-.02em}
+@end
+nav.nav
+ .wrap
+  a.brand[href=#top] Tidepool
+  a[href=#features] Features
+  a[href=#pricing] Pricing
+  a[href=#faq] FAQ
+header.hero#top
+ .wrap
+  +hero New · 2026|Notes your whole team can find|One place for decisions, specs and meeting notes, searchable in a second.|Start free|#pricing|See how it works|#features
++wave-divider var(--surface)
+section#features.alt
+ .wrap
+  +section-head Features|Write once, find it forever|Everything stays where your team expects it.
+  .grid.g3
+   +feature 🔎|Instant search|Every note, every comment, every attachment, ranked by what you touched last.
+   +feature 🧭|Decision log|Mark a line as a decision and it lands in one timeline the whole team can read.
+   +feature 🔒|Private by default|Share a page, a folder or nothing. Links expire when you say so.
+  .grid.g4
+   +stat 4 s|median time to find a note
+   +stat 38%|fewer repeated questions
+   +stat 2 min|to import from your old tool
+   +stat 0|ads, ever
+section#pricing
+ .wrap
+  +section-head Pricing|Simple plans that grow with you|Every plan starts with a 30-day trial.
+  .grid.g3
+   +pricing-tier Solo|For one person|$0|/ month|Unlimited notes|Search across everything|Export any time|Start free
+   +pricing-tier Team|For up to 20 people|$6|/ person / month|Shared folders|Decision log|Guest links|Start trial
+   +pricing-tier Company|For bigger groups|$11|/ person / month|Single sign-on|Audit log|Priority support|Talk to us
+section.alt
+ .wrap
+  .grid.g3
+   +testimonial We stopped asking "where was that written down?" in the first week.|Ines Varga|Design lead, Northwind Studio
+   +testimonial The decision log alone paid for it.|Tomás Reyes|CTO, Harbor Freight Labs
+   +testimonial Moving 3,000 notes took two minutes, as promised.|Ada Mensah|Ops manager, Lumen Clinics
+section#faq
+ .wrap
+  h2 Questions
+  +faq Can I cancel any time?|Yes. Open Settings, then Billing, then Cancel plan. Your notes stay exportable for 90 days.
+  +faq Does it work offline?|Yes. Notes sync the next time you are online.
+  +faq Where is my data stored?|In the region you pick when you sign up.
++cta-band Ready to try it?|Free for 30 days, no card needed.|Start now|#pricing
+footer
+ .wrap
+  ~ Tidepool · a made-up product for this example

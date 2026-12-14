@@ -1,0 +1,4 @@
+@component icon-clock
+@about Icon: a clock (time, hours, speed). Line icon in the text's colour and size, used inside text.
+@use p {{icon-clock}} Next to some text
+@inline icon-clock <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>

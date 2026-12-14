@@ -1,0 +1,4 @@
+@component icon-map-pin
+@about Icon: a map pin (location, address, visit). Line icon in the text's colour and size, used inside text.
+@use p {{icon-map-pin}} Next to some text
+@inline icon-map-pin <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>

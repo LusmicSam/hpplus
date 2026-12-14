@@ -1,0 +1,4 @@
+@component icon-users
+@about Icon: two people (team, community, customers). Line icon in the text's colour and size, used inside text.
+@use p {{icon-users}} Next to some text
+@inline icon-users <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/></svg>

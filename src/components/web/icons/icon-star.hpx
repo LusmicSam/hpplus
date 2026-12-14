@@ -1,0 +1,4 @@
+@component icon-star
+@about Icon: a star (rating, favourite, highlight). Line icon in the text's colour and size, used inside text.
+@use p {{icon-star}} Next to some text
+@inline icon-star <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg>

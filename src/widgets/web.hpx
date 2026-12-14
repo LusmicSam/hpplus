@@ -1,0 +1,68 @@
+@title Web widgets — every widget of the web kit (made-up data)
+@css
+.wcat h2{margin-top:8px}.wcat .lab{font:600 .78rem var(--font);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:24px 0 8px}
+@end
+section#widgets.wcat
+ .wrap
+  h1 Web widgets
+  p.lead Every widget of the web kit, each with the line that draws it. All numbers are made up.
+  .lab Kpis — | label|value|change|note
+  Kpis
+   | Revenue|$18.4m|+22%|vs last year
+   | Customers|1,240|+38%
+   | Churn|2.1%|−0.4 pt
+  .lab Bars — title|unit, one value per row
+  .grid.g2
+   Bars Installs by month|units
+    | Jul|380
+    | Aug|402
+    | Sep|458
+   Bars Revenue by plan|$k|["Basic","Pro"]
+    | Q1|120|80
+    | Q2|132|101
+    | Q3|140|126
+  .lab Bars, horizontal — title|unit||horizontal (ranked, first value only)
+  Bars Top accounts|$k||horizontal
+   | Acme Retail|240
+   | Northwind|182
+   | Globex|130
+  .lab Line — title|unit|keys, x labels in order
+  Line Monthly recurring revenue|$k|["North","South"]
+   | Jan|120|90
+   | Feb|128|94
+   | Mar|141|97
+   | Apr|150|103
+  .lab Donut — title|unit|center
+  Donut Revenue mix|$m|$18.4m
+   | Residential|11.2
+   | Commercial|5.9
+   | Service|1.3
+  .lab Table — columns; "= " first cell = total row
+  Table ["Region","Installs","Change"]
+   | North|512|+41%
+   | South|728|−3%
+   | = Total|1,240|+18%
+  .lab Table with heat — columns|heat (sensitivity grid)
+  Table ["Entry / Exit","10.0x","11.0x","12.0x"]|heat
+   | 11.0x|3.4x · 28%|3.8x · 31%|4.2x · 33%
+   | 12.0x|2.8x · 23%|3.1x · 26%|3.5x · 28%
+   | 13.0x|2.3x · 19%|2.6x · 22%|2.9x · 24%
+  .lab Diagram — title|direction; rows | id|label|note|to|style
+  .grid.g2
+   Diagram Group structure
+    | hold|Holdings plc|Listed parent|ops fin|dark
+    | ops|Installs Ltd|Crews and depots
+    | fin|Finance Ltd|Customer loans||accent
+   Diagram Order flow|right
+    | o|Order placed||p
+    | p|Payment checked|Card or UPI|s f
+    | s|Shipped|Courier pickup||good
+    | f|Refund|If payment fails||bad
+  .lab Callout — kind|title|text (info, tip, success, warn, danger)
+  Callout info|Note|Figures are illustrative.
+  Callout warn|Watch|Inverter lead times doubled in September.
+  .lab Steps — | title|text
+  Steps
+   | Sign up|Takes two minutes
+   | Connect your bank|Read-only access
+   | Get your first report|The next morning

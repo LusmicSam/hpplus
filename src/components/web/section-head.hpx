@@ -1,0 +1,10 @@
+@component section-head
+@about The heading block at the top of a section: small label, title, one line under it.
+@args kicker|title|lead
+@use +section-head Pricing|Simple plans that grow with you|Every plan starts with a 30-day trial.
+@macro section-head
+.sec-head.rv
+ span.kicker $1
+ h2 $2
+ p $3
+@end

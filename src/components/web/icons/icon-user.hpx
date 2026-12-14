@@ -1,0 +1,4 @@
+@component icon-user
+@about Icon: one person (account, profile, founder). Line icon in the text's colour and size, used inside text.
+@use p {{icon-user}} Next to some text
+@inline icon-user <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>

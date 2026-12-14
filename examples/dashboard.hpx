@@ -1,0 +1,70 @@
+@title Brightwave Solar — Q3 update
+@css
+:root{--accent:#ea580c;--c1:#ea580c;--c2:#0ea5e9;--display:Georgia,serif}
+.hero{background:linear-gradient(180deg,#fff7ed,var(--bg))}
+@end
+nav.nav#top
+ .wrap
+  a.brand[href=#top] Brightwave
+  a[href=#numbers] Numbers
+  a[href=#plan] Plan
+header.hero#intro
+ .wrap.fx
+  span.kicker Quarterly update · Q3 2026
+  h1 Brightwave Solar
+  p.lead Rooftop installs up **38%** as the permit backlog clears.
+  .row
+   a.btn[href=#numbers] See the numbers
+   a.btn.ghost[href=#plan] Next quarter
+section#numbers
+ .wrap
+  .sec-head.rv
+   span.kicker Numbers
+   h2 A record quarter
+  Kpis
+   | Installs|1,240|+38%|vs Q2
+   | Revenue|$18.4m|+22%
+   | Churn|2.1%|−0.4 pt
+  .grid.g2
+   Bars Installs by month|units
+    | Jul|380
+    | Aug|402
+    | Sep|458
+   Donut Revenue mix|$m
+    | Residential|11.2
+    | Commercial|5.9
+    | Service|1.3
+  Line Backlog|weeks|["North","South"]
+   | Q1|9|7
+   | Q2|11|6
+   | Q3|10|4
+  Table ["Region","Installs","Change"]
+   | North|512|+41%
+   | South|728|−3%
+   | = Total|1,240|+38%
+section#group.alt
+ .wrap
+  Diagram Group structure
+   | hold|Brightwave Holdings plc|Listed parent|ops fin|dark
+   | ops|Brightwave Installs Ltd|Crews and depots
+   | fin|Brightwave Finance Ltd|Customer loans
+@macro feat
+.card.lift
+ h3 $1
+ p.muted $2
+@end
+section#plan
+ .wrap
+  h2 Next quarter
+  .grid.g3.rv
+   +feat Hire|Two more crews in the south.
+   +feat Price|Hold prices through winter.
+   +feat Stock|Panels secured to March.
+  Callout warn|Watch|Inverter lead times doubled in September.
+  Steps
+   | Hire crews|Start 1 November
+   | Open the Leeds depot|December
+footer#end
+ .wrap
+  ~ Brightwave Solar · illustrative figures
+

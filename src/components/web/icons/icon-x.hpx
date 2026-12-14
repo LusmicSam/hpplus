@@ -1,0 +1,4 @@
+@component icon-x
+@about Icon: a cross (no, not included, close). Line icon in the text's colour and size, used inside text.
+@use p {{icon-x}} Next to some text
+@inline icon-x <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>

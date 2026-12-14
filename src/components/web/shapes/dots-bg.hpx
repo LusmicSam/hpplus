@@ -1,0 +1,9 @@
+@component dots-bg
+@about A dotted pattern layer behind a section's content; place it first in a position:relative section.
+@use +dots-bg
+@css
+.dots-bg{position:absolute;inset:0;background-image:radial-gradient(currentColor 1px,transparent 1.5px);background-size:20px 20px;opacity:.12;pointer-events:none;z-index:0}
+@end
+@macro dots-bg
+.dots-bg[aria-hidden=true]
+@end

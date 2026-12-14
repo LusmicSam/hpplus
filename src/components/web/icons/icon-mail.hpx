@@ -1,0 +1,4 @@
+@component icon-mail
+@about Icon: an envelope (email, contact, newsletter). Line icon in the text's colour and size, used inside text.
+@use p {{icon-mail}} Next to some text
+@inline icon-mail <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>

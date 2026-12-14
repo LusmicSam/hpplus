@@ -1,0 +1,12 @@
+@say Added the October figure and a note on the backlog.
+@edit
+   Bars Installs by month|units
+    | Jul|380
+    | Aug|402
+    | Sep|458
++    | Oct|471
+@end
+@edit
+-  Callout warn|Watch|Inverter lead times doubled in September.
++  Callout warn|Watch|Inverter lead times doubled in September; the backlog is back to 4 weeks in the south.
+@end

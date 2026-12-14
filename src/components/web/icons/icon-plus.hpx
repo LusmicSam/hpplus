@@ -1,0 +1,4 @@
+@component icon-plus
+@about Icon: a plus sign (add, more). Line icon in the text's colour and size, used inside text.
+@use p {{icon-plus}} Next to some text
+@inline icon-plus <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>

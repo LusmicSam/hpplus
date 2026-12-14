@@ -1,0 +1,10 @@
+@component check-item
+@about One line of a feature or benefit list with a check icon in front. Stack several inside ul.checks.
+@args text
+@use +check-item Unlimited projects
+@css
+.checks{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:.5em}.checks li{display:flex;gap:.5em;align-items:flex-start}.checks .ic{color:var(--good);margin-top:.15em}
+@end
+@macro check-item
+li {{icon-check}} $1
+@end

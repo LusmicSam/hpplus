@@ -1,0 +1,17 @@
+@component hero
+@about The top of a landing page: small label, big title, one-line pitch and two buttons. Put it inside header.hero#top > .wrap.
+@args kicker|title|lead|button|button link|second button|second link
+@use +hero New · 2026|Coffee roasted on Tuesday|In your cup by Thursday.|Shop beans|#beans|Visit us|#visit
+@css
+.hero-in h1{font-size:clamp(2.4rem,6vw,4.2rem);margin:.15em 0 .3em}
+.hero-in .lead{margin-bottom:1.4em}
+@end
+@macro hero
+.hero-in.fx
+ span.kicker $1
+ h1 $2
+ p.lead $3
+ .row
+  a.btn[href="$5"] $4
+  a.btn.ghost[href="$7"] $6
+@end

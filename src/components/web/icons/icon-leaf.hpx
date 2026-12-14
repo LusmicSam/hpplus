@@ -1,0 +1,4 @@
+@component icon-leaf
+@about Icon: a leaf (natural, green, sustainable). Line icon in the text's colour and size, used inside text.
+@use p {{icon-leaf}} Next to some text
+@inline icon-leaf <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15zM5 19l8-8"/></svg>

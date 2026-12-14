@@ -1,0 +1,4 @@
+@component icon-chevron-down
+@about Icon: a small down chevron (more below, expand). Line icon in the text's colour and size, used inside text.
+@use p {{icon-chevron-down}} Next to some text
+@inline icon-chevron-down <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>

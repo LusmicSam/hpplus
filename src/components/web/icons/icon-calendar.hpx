@@ -1,0 +1,4 @@
+@component icon-calendar
+@about Icon: a calendar (date, schedule, booking). Line icon in the text's colour and size, used inside text.
+@use p {{icon-calendar}} Next to some text
+@inline icon-calendar <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>

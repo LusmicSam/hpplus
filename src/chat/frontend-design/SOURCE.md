@@ -1,0 +1,1 @@
+frontend-design skill, vendored from anthropics/claude-plugins-official plugins/frontend-design (plugin 1.1.1), fetched 2026-11-27. Apache-2.0 (LICENSE.txt). Used verbatim in the web kit's instructions (src/chat/kits.ts).

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="portrait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidepool — shared notes for small teams</title>
+<style>
+@page { size: A4 portrait; }
+:root{--bg:#f6f7fb;--surface:#fff;--fg:#0f172a;--muted:#64748b;--line:#e5e7eb;--accent:#4f46e5;--good:#15803d;--bad:#dc2626;--radius:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06);--font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;--display:var(--font);--c1:#4f46e5;--c2:#06b6d4;--c3:#f59e0b;--c4:#10b981;--c5:#ef4444;--c6:#8b5cf6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.015em}
+h1{font-size:clamp(2.1rem,4.5vw,3.4rem)}h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}h3{font-size:1.15rem}
+p{margin:0 0 1em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+section{padding:48px 0}
+.grid{display:grid;gap:20px;margin:0 0 20px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}section{padding:36px 0}}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.muted{color:var(--muted)}.center{text-align:center}
+.kicker{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:700;color:var(--accent);margin-bottom:.6em}
+.lead{font-size:1.2rem;color:var(--muted);max-width:60ch}
+.btn{display:inline-block;padding:.72em 1.25em;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border:0}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.pill{display:inline-block;padding:.18em .75em;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-size:.8rem;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 20px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow)}
+.kpi-l{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.kpi-v{font:700 1.75rem/1.15 var(--display);letter-spacing:-.02em}
+.kpi-d{font-size:.86rem;font-weight:700}.up{color:var(--good)}.down{color:var(--bad)}
+.kpi small{color:var(--muted);font-size:.8rem}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 20px;box-shadow:var(--shadow)}
+.chart figcaption{font-weight:700;margin:0 0 10px}.chart figcaption small{color:var(--muted);font-weight:500}
+.vb{display:flex;height:230px;padding-top:20px}.vg{flex:1;min-width:0;display:flex;flex-direction:column}
+.vp{position:relative;flex:1}.vp .zl{position:absolute;left:0;right:0;border-top:1.5px solid var(--line)}
+.vbar{position:absolute;border-radius:4px 4px 0 0}.vbar.neg{opacity:.55;border-radius:0 0 4px 4px}
+.vbar b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:3px;font-size:.75rem;color:var(--fg);white-space:nowrap}.vbar b.below{bottom:auto;top:100%;padding:3px 0 0}
+.vl{text-align:center;font-size:.8rem;color:var(--muted);padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc{height:240px;padding:8px 10px 26px 46px}.lp{position:relative;height:100%}
+.lp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lp .gl{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}.lp .gl em{position:absolute;right:100%;margin-right:8px;transform:translateY(-50%);font:normal .75rem var(--font);color:var(--muted)}
+.lp path.ln{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.lp path.area{opacity:.1;stroke:none}
+.lp .dot{position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--surface)}
+.lp .xl{position:absolute;top:100%;transform:translateX(-50%);padding-top:6px;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.k0{fill:var(--c1);stroke:var(--c1);background:var(--c1)}.k1{fill:var(--c2);stroke:var(--c2);background:var(--c2)}.k2{fill:var(--c3);stroke:var(--c3);background:var(--c3)}.k3{fill:var(--c4);stroke:var(--c4);background:var(--c4)}.k4{fill:var(--c5);stroke:var(--c5);background:var(--c5)}.k5{fill:var(--c6);stroke:var(--c6);background:var(--c6)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:.85rem;color:var(--muted)}.legend i,.dl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hbars{display:grid;gap:9px}.hbar{display:grid;grid-template-columns:minmax(80px,28%) 1fr auto;gap:12px;align-items:center;font-size:.92rem}
+.hb-t{background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:99px;height:12px;overflow:hidden}.hb-f{display:block;height:100%;border-radius:99px}.hb-f.neg{background:var(--bad)}.hb-v{font-weight:700;font-variant-numeric:tabular-nums}
+.dn{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.dn svg{width:170px;flex:none}.dn circle{fill:none;stroke-width:26}.dn circle.track{stroke:var(--line)}.dn circle.seg{fill:none;stroke-width:26}.dn text.c{font:700 22px var(--display);fill:var(--fg)}
+.dl{list-style:none;margin:0;padding:0;display:grid;gap:6px;flex:1;min-width:150px}.dl li{display:flex;align-items:center;gap:4px}.dl li b{margin-left:auto;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto;margin:0 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+table.data{width:100%;border-collapse:collapse;font-size:.94rem}
+table.data th{text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line)}
+table.data td{padding:11px 16px;border-bottom:1px solid var(--line)}table.data tr:last-child td{border-bottom:0}
+table.data .n{text-align:right;font-variant-numeric:tabular-nums}table.data td.up{color:var(--good)}table.data td.down{color:var(--bad)}
+.callout{display:block;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface));padding:14px 18px;border-radius:10px;margin:0 0 20px}
+.callout b{display:block;margin-bottom:2px}
+.callout.tip{--accent:var(--c2)}.callout.success{--accent:var(--good)}.callout.warn{--accent:#d97706}.callout.danger{--accent:var(--bad)}
+.steps{list-style:none;counter-reset:s;margin:0 0 20px;padding:0;display:grid;gap:14px}
+.steps li{counter-increment:s;position:relative;padding-left:46px;min-height:32px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps li b{display:block}.steps li span{color:var(--muted)}
+table.data tr.tot td,table.data tr.tot th{font-weight:700;border-top:2px solid var(--fg)}
+table.heat td,table.heat tbody th{text-align:center;font-variant-numeric:tabular-nums}table.heat tbody th{font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--line);padding:11px 16px}
+.dgs{overflow-x:auto}.dg{display:block;width:100%;height:auto;margin:0 auto}
+.dg .nd rect{fill:var(--surface);stroke:color-mix(in srgb,var(--fg) 30%,transparent);stroke-width:1.2}
+.dg text{text-anchor:middle;font-family:var(--font);fill:var(--fg)}.dg text.l{font-size:13px;font-weight:650}.dg text.nt{font-size:11px;fill:var(--muted)}
+.dg .s-accent rect{fill:var(--accent);stroke:var(--accent)}.dg .s-dark rect{fill:var(--fg);stroke:var(--fg)}.dg .s-good rect{fill:var(--good);stroke:var(--good)}.dg .s-bad rect{fill:var(--bad);stroke:var(--bad)}
+.dg .s-accent text,.dg .s-dark text,.dg .s-good text,.dg .s-bad text{fill:#fff}.dg .s-accent text.nt,.dg .s-dark text.nt,.dg .s-good text.nt,.dg .s-bad text.nt{fill:rgba(255,255,255,.8)}
+.dg path.e{fill:none;stroke:var(--muted);stroke-width:1.4}.dg path.ah{fill:var(--muted)}
+html{scroll-behavior:smooth}
+@keyframes hp-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes hp-float{50%{transform:translateY(-8px)}}
+.fx{animation:hp-up .8s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+.float{animation:hp-float 6s ease-in-out infinite}
+@supports (animation-timeline:view()){.rv{animation:hp-up linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
+.lift{transition:transform .3s,box-shadow .3s}.lift:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(15,23,42,.12)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;min-height:60px;overflow-x:auto}
+.nav a{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap}.nav a:hover{color:var(--fg)}.nav .brand{margin-right:auto;font:700 1.1rem var(--display);color:var(--fg)}
+.hero{padding:96px 0 72px}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}@media (max-width:860px){.split{grid-template-columns:1fr;gap:32px}.hero{padding:64px 0 48px}}
+.sec-head{max-width:720px;margin:0 0 36px}.sec-head p{color:var(--muted);font-size:1.08rem}
+.alt{background:var(--surface);border-block:1px solid var(--line)}
+footer{padding:40px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero-in h1{font-size:clamp(2.4rem,6vw,4.2rem);margin:.15em 0 .3em}
+.hero-in .lead{margin-bottom:1.4em}
+.wave{display:block;width:100%;height:56px;margin:-1px 0}
+.feature .ic{font-size:1.6rem;line-height:1;margin-bottom:.5em}
+.feature h3{margin-bottom:.3em}
+.stat b{display:block;font:700 2.2rem/1.1 var(--display);color:var(--accent)}.stat span{color:var(--muted);font-size:.9rem}
+.ptier{display:flex;flex-direction:column;gap:.4em}
+.ptier .price{font:700 2.4rem/1 var(--display);margin:.3em 0}.ptier .price small{font:500 .9rem var(--font);color:var(--muted)}
+.ptier ul{list-style:none;padding:0;margin:.6em 0 1.2em;display:grid;gap:.45em}.ptier li::before{content:"✓ ";color:var(--good);font-weight:700}
+.ptier .btn{margin-top:auto;text-align:center}
+.quote{margin:0}.quote p{font:500 1.12rem/1.5 var(--display);margin:0 0 .8em}
+.quote footer{border:0;padding:0;font-size:.9rem;color:var(--muted)}.quote footer b{color:var(--fg)}
+.faq{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:650;list-style:none}
+.faq summary::after{content:"+";float:right;color:var(--muted)}.faq[open] summary::after{content:"−"}.faq p{margin:.6em 0 0;color:var(--muted)}
+.cta-band{background:var(--accent);color:#fff;border-radius:var(--radius);padding:40px 32px;text-align:center;margin:28px 0}
+.cta-band h2{color:#fff}.cta-band p{opacity:.9}.cta-band .btn{background:#fff;color:var(--accent)}
+:root{--accent:#0f766e;--c1:#0f766e;--c2:#f59e0b;--display:"Iowan Old Style",Georgia,serif}
+.hero{background:radial-gradient(1200px 400px at 70% -10%,#ccfbf1,transparent),var(--bg)}
+.hero h1{font-family:var(--display);letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<nav class="nav">
+<div class="wrap">
+<a class="brand" href=#top>Tidepool</a>
+<a href=#features>Features</a>
+<a href=#pricing>Pricing</a>
+<a href=#faq>FAQ</a>
+</div>
+</nav>
+<header id="top" class="hero">
+<div class="wrap">
+<div class="hero-in fx">
+<span class="kicker">New · 2026</span>
+<h1>Notes your whole team can find</h1>
+<p class="lead">One place for decisions, specs and meeting notes, searchable in a second.</p>
+<div class="row">
+<a class="btn" href="#pricing">Start free</a>
+<a class="btn ghost" href="#features">See how it works</a>
+</div>
+</div>
+</div>
+</header>
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 80 480 0 720 40s480 40 720 0V80H0z" fill="var(--surface)"/></svg>
+<section id="features" class="alt">
+<div class="wrap">
+<div class="sec-head rv">
+<span class="kicker">Features</span>
+<h2>Write once, find it forever</h2>
+<p>Everything stays where your team expects it.</p>
+</div>
+<div class="grid g3">
+<div class="feature card lift">
+<div class="ic">🔎</div>
+<h3>Instant search</h3>
+<p class="muted">Every note, every comment, every attachment, ranked by what you touched last.</p>
+</div>
+<div class="feature card lift">
+<div class="ic">🧭</div>
+<h3>Decision log</h3>
+<p class="muted">Mark a line as a decision and it lands in one timeline the whole team can read.</p>
+</div>
+<div class="feature card lift">
+<div class="ic">🔒</div>
+<h3>Private by default</h3>
+<p class="muted">Share a page, a folder or nothing. Links expire when you say so.</p>
+</div>
+</div>
+<div class="grid g4">
+<div class="stat">
+<b>4 s</b>
+<span>median time to find a note</span>
+</div>
+<div class="stat">
+<b>38%</b>
+<span>fewer repeated questions</span>
+</div>
+<div class="stat">
+<b>2 min</b>
+<span>to import from your old tool</span>
+</div>
+<div class="stat">
+<b>0</b>
+<span>ads, ever</span>
+</div>
+</div>
+</div>
+</section>
+<section id="pricing">
+<div class="wrap">
+<div class="sec-head rv">
+<span class="kicker">Pricing</span>
+<h2>Simple plans that grow with you</h2>
+<p>Every plan starts with a 30-day trial.</p>
+</div>
+<div class="grid g3">
+<div class="ptier card lift">
+<h3>Solo</h3>
+<p class="muted">For one person</p>
+<div class="price">$0 <small>/ month</small></div>
+<ul>
+<li>Unlimited notes</li>
+<li>Search across everything</li>
+<li>Export any time</li>
+</ul>
+<a class="btn" href=#>Start free</a>
+</div>
+<div class="ptier card lift">
+<h3>Team</h3>
+<p class="muted">For up to 20 people</p>
+<div class="price">$6 <small>/ person / month</small></div>
+<ul>
+<li>Shared folders</li>
+<li>Decision log</li>
+<li>Guest links</li>
+</ul>
+<a class="btn" href=#>Start trial</a>
+</div>
+<div class="ptier card lift">
+<h3>Company</h3>
+<p class="muted">For bigger groups</p>
+<div class="price">$11 <small>/ person / month</small></div>
+<ul>
+<li>Single sign-on</li>
+<li>Audit log</li>
+<li>Priority support</li>
+</ul>
+<a class="btn" href=#>Talk to us</a>
+</div>
+</div>
+</div>
+</section>
+<section class="alt">
+<div class="wrap">
+<div class="grid g3">
+<blockquote class="quote card">
+<p>“We stopped asking "where was that written down?" in the first week.”</p>
+<footer><b>Ines Varga</b> · Design lead, Northwind Studio</footer>
+</blockquote>
+<blockquote class="quote card">
+<p>“The decision log alone paid for it.”</p>
+<footer><b>Tomás Reyes</b> · CTO, Harbor Freight Labs</footer>
+</blockquote>
+<blockquote class="quote card">
+<p>“Moving 3,000 notes took two minutes, as promised.”</p>
+<footer><b>Ada Mensah</b> · Ops manager, Lumen Clinics</footer>
+</blockquote>
+</div>
+</div>
+</section>
+<section id="faq">
+<div class="wrap">
+<h2>Questions</h2>
+<details class="faq">
+<summary>Can I cancel any time?</summary>
+<p>Yes. Open Settings, then Billing, then Cancel plan. Your notes stay exportable for 90 days.</p>
+</details>
+<details class="faq">
+<summary>Does it work offline?</summary>
+<p>Yes. Notes sync the next time you are online.</p>
+</details>
+<details class="faq">
+<summary>Where is my data stored?</summary>
+<p>In the region you pick when you sign up.</p>
+</details>
+</div>
+</section>
+<div class="cta-band rv">
+<h2>Ready to try it?</h2>
+<p>Free for 30 days, no card needed.</p>
+<a class="btn" href="#pricing">Start now</a>
+</div>
+<footer>
+<div class="wrap">
+Tidepool · a made-up product for this example
+</div>
+</footer>
+</body>
+</html>

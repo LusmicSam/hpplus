@@ -1,0 +1,4 @@
+@component icon-heart
+@about Icon: a heart (love, care, health). Line icon in the text's colour and size, used inside text.
+@use p {{icon-heart}} Next to some text
+@inline icon-heart <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>

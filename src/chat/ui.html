@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hp+ chat</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f4f5f8;--panel:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--acc:#4f46e5;--bad:#dc2626;--good:#15803d;--plain:#b45309}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,sans-serif;color:var(--fg);background:var(--bg)}
+#app{display:grid;grid-template-columns:minmax(340px,420px) 1fr;height:100%}
+#chat{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel);min-height:0}
+#chat header{display:flex;align-items:center;gap:8px;padding:14px 16px 6px}
+#chat header b{font-size:16px;letter-spacing:-.01em}
+#chat header b i{font-style:normal;color:var(--acc)}
+#acct{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#fff;padding:5px 10px;color:var(--fg)}
+button:hover{border-color:#c7cad1}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.on{background:#eef0ff;border-color:#c7cdfa;color:var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+#opts{display:flex;gap:6px;padding:6px 16px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+select{font:inherit;font-size:12.5px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--fg);max-width:100%}
+#kit{flex:1 1 100%}
+#cmpWrap{font-size:12.5px;display:flex;align-items:center;gap:5px;color:var(--fg);cursor:pointer;user-select:none}
+#msgs,#history{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.empty{color:var(--muted);margin:auto 0}
+.empty p{margin:0 0 10px}
+.empty button{display:block;width:100%;text-align:left;margin:0 0 8px;padding:9px 12px;color:var(--fg);background:#fafafb}
+.msg{border-radius:12px;padding:9px 12px;max-width:100%;overflow-wrap:anywhere;flex-shrink:0}
+.msg.user{background:#eef0ff;align-self:flex-end;white-space:pre-wrap;max-width:92%;max-height:220px;overflow:auto}
+.msg.bot{background:#fff;border:1px solid var(--line);cursor:pointer}
+.msg.bot.active{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.part+.part{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:99px;margin-bottom:4px}
+.tag.hp{background:#eef0ff;color:var(--acc)}
+.tag.plain{background:#fff4e5;color:var(--plain)}
+.say{white-space:pre-wrap;margin-bottom:4px}
+.say:empty{display:none}
+.status{font-size:12px;color:var(--muted)}
+.status .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:6px;animation:p 1s infinite}
+@keyframes p{50%{opacity:.25}}
+.stats{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+.stats b{color:var(--fg);font-weight:600}
+.cmp{margin-top:8px;padding:7px 9px;border-radius:8px;background:#f0fdf4;color:#14532d;font-size:12px;line-height:1.5}
+.cmp b{font-weight:700}
+.err{color:var(--bad);font-size:12.5px;white-space:pre-wrap}
+details.problems{margin-top:6px;font-size:12px}
+details.problems summary{color:#b45309;cursor:pointer}
+details.problems ul{margin:4px 0 6px 0;padding-left:18px;color:var(--muted)}
+#composer{border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;align-items:flex-end}
+#input{flex:1;resize:none;font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:42px;max-height:180px;outline:none}
+#input:focus{border-color:var(--acc)}
+#note{font-size:12px;color:#b45309;padding:6px 14px 0}
+.chat-item{display:block;width:100%;text-align:left;padding:9px 12px;background:#fafafb}
+.chat-item.cur{border-color:var(--acc)}
+.chat-item .t{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-item .m{font-size:11.5px;color:var(--muted)}
+#view{display:flex;flex-direction:column;min-width:0;min-height:0}
+#bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.tab{border:0;background:transparent;color:var(--muted);font-weight:600;padding:5px 10px}
+.tab.on{background:#eef0ff;color:var(--acc)}
+#live{flex:1;font-size:12px;color:var(--muted);text-align:right;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panes{flex:1;position:relative;min-height:0}
+.view{position:absolute;inset:0;display:grid;grid-template-columns:1fr;min-height:0}
+.view.two{grid-template-columns:1fr 1fr}
+.side{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid var(--line)}
+.side:last-child{border-right:0}
+.sidehead{display:flex;align-items:center;gap:6px;padding:5px 10px;background:#fafafb;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);min-height:34px}
+.sidehead .tag{margin:0}
+.sidehead .st{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidehead button{padding:2px 8px;font-size:12px}
+.frame{flex:1;width:100%;border:0;background:#fff;min-height:0}
+pre.code{flex:1;margin:0;overflow:auto;padding:14px 16px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f1220;color:#d6dbf5;white-space:pre-wrap;overflow-wrap:anywhere;min-height:0}
+#libView{grid-template-columns:300px 1fr}
+#libList{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--panel)}
+#libSearch{margin:10px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+#libItems{flex:1;overflow-y:auto;padding:0 10px 10px}
+#libItems h4{margin:12px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lib-item{display:block;width:100%;text-align:left;border:0;border-radius:7px;padding:5px 8px;background:transparent}
+.lib-item:hover{background:#f3f4f6}
+.lib-item.on{background:#eef0ff}
+.lib-item b{font-weight:600;font-size:13px}
+.lib-item span{display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#libMain{display:grid;grid-template-rows:auto 1fr auto;min-width:0;min-height:0}
+#libHead{padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel);font-size:12.5px}
+#libHead .sig{font:12px ui-monospace,Menlo,monospace;color:var(--acc);overflow-wrap:anywhere}
+#libHead .ab{color:var(--fg);margin-top:2px}
+#libHead .fl{color:var(--muted);font-size:11.5px;margin-top:2px}
+#libHead .fl b{color:#15803d;font-weight:600}
+#libFrame{width:100%;height:100%;border:0;background:#fff}
+#libEdit{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);height:38%;min-height:140px}
+#libEdit textarea,#libEdit pre{margin:0;border:0;resize:none;padding:10px 12px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f1220;color:#d6dbf5;outline:none;overflow:auto;white-space:pre;min-height:0}
+#libEdit pre{background:#151a2e;color:#aab3d8;border-left:1px solid #2a3150}
+#libProblems{position:absolute;right:14px;bottom:calc(38% + 10px);max-width:50%;font-size:12px;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:8px;padding:6px 10px}
+[hidden]{display:none!important}
+@media (max-width:820px){#app{grid-template-columns:1fr;grid-template-rows:55% 45%}#chat{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="chat">
+    <header><b>hp<i>+</i> chat</b><span id="acct"></span><button id="chats" title="Saved chats">Chats</button><button id="new" title="Start a new chat">New chat</button></header>
+    <div id="opts">
+      <select id="kit" title="What the page is built with (changing it starts a new chat)"></select>
+      <select id="model" title="Model"></select>
+      <select id="effort" title="Effort (lower = page starts sooner)"></select>
+      <label id="cmpWrap" title="Run every message twice, side by side: hp+ and plain HTML (same model, effort and instructions). Changing it starts a new chat."><input type="checkbox" id="compare"> Compare with plain HTML</label>
+    </div>
+    <div id="msgs"></div>
+    <div id="history" hidden></div>
+    <div id="note" hidden></div>
+    <form id="composer">
+      <textarea id="input" rows="2" placeholder="Describe a page… (Enter sends, Shift+Enter new line)"></textarea>
+      <button id="send" class="primary" type="submit">Send</button>
+      <button id="stop" type="button" hidden>Stop</button>
+    </form>
+  </aside>
+  <main id="view">
+    <div id="bar">
+      <button class="tab on" data-tab="page">Page</button>
+      <button class="tab" data-tab="src">Source</button>
+      <button class="tab" data-tab="html">HTML</button>
+      <button class="tab" data-tab="lib" title="Every widget and component of this kit, rendered live">Library</button>
+      <span id="live"></span>
+    </div>
+    <div id="panes">
+      <div id="pageView" class="view"></div>
+      <div id="srcView" class="view" hidden></div>
+      <div id="htmlView" class="view" hidden></div>
+      <div id="libView" class="view" hidden>
+        <div id="libList"><input id="libSearch" placeholder="Search widgets and components…"><div id="libItems"></div></div>
+        <div id="libMain">
+          <div id="libHead"></div>
+          <iframe id="libFrame" title="library preview" sandbox="allow-same-origin"></iframe>
+          <div id="libEdit"><textarea id="libSrc" spellcheck="false" title="Edit this example: the preview re-renders as you type (nothing is saved)"></textarea><pre id="libDef" title="The component's file (edit it in your editor: this view updates)"></pre></div>
+          <div id="libProblems" hidden></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const C = /*__CONFIG__*/null;
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const kb = (n) => n >= 1000 ? (n / 1000).toFixed(1) + ' kB' : n + ' B';
+const sec = (ms) => (ms / 1000).toFixed(1) + ' s';
+const fmtN = (n) => Number(n).toLocaleString('en-US');
+const SIDES = ['hp', 'plain'];
+const LABEL = { hp: 'hp+', plain: 'plain HTML' };
+
+$('acct').textContent = 'Claude account: ' + C.account;
+for (const k of C.kits) $('kit').append(new Option(k.label, k.id));
+for (const m of C.models) $('model').append(new Option(m.label, m.id));
+$('effort').append(new Option('effort: default', ''));
+for (const e of C.efforts) $('effort').append(new Option('effort: ' + e, e));
+const prefs = JSON.parse(localStorage.getItem('hpchat.prefs') || '{}');
+$('kit').value = C.kits.some((k) => k.id === prefs.kit) ? prefs.kit : C.kits[0].id;
+$('model').value = C.models.some((m) => m.id === prefs.model) ? prefs.model : C.models[0].id;
+$('effort').value = prefs.effort ?? 'low';
+$('compare').checked = !!prefs.compare;
+const savePrefs = () => localStorage.setItem('hpchat.prefs', JSON.stringify({ kit: $('kit').value, model: $('model').value, effort: $('effort').value, compare: $('compare').checked }));
+for (const id of ['model', 'effort']) $(id).addEventListener('change', savePrefs);
+
+let conv = null, compare = false, readOnly = null, busy = false, ctrls = [], tab = 'page';
+let versions = [], current = -1, streaming = false;
+let live = { hp: { src: '', html: '' }, plain: { src: '', html: '' } };
+const kit = () => C.kits.find((k) => k.id === $('kit').value);
+const sides = () => compare ? SIDES : ['hp'];
+
+async function api(path, body) {
+  const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json', 'x-hpchat-token': C.token }, body: JSON.stringify(body || {}) });
+  if (res.status === 403) throw new Error('The chat server was restarted: reload this page (your chats are saved).');
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+  return res;
+}
+
+// ---------- previews: one iframe per side, updated in place ----------
+function makePreview(frame) {
+  let ready = false, pending = null, raf = 0;
+  const p = { frame, follow: true };
+  p.reset = (html) => { ready = false; frame.srcdoc = html || '<!doctype html><html><head></head><body></body></html>'; };
+  frame.addEventListener('load', () => {
+    ready = true;
+    const w = frame.contentWindow;
+    w.addEventListener('scroll', () => { const se = w.document.scrollingElement; p.follow = se.scrollTop + w.innerHeight >= se.scrollHeight - 60; });
+    p.fit();
+    if (pending) schedule();
+  });
+  const apply = (html) => {
+    const d = frame.contentDocument;
+    if (!d || !d.body) return p.reset(html);
+    const nd = new DOMParser().parseFromString(html, 'text/html');
+    syncAttrs(d.documentElement, nd.documentElement);
+    morph(d.head, nd.head, d);
+    morph(d.body, nd.body, d);
+    p.fit();
+    if (streaming && p.follow) d.scrollingElement.scrollTop = d.scrollingElement.scrollHeight;
+  };
+  const schedule = () => { if (raf || !ready) return; raf = requestAnimationFrame(() => { raf = 0; const h = pending; pending = null; if (h != null) apply(h); }); };
+  p.show = (html) => { pending = html; schedule(); };
+  p.fit = () => {
+    const d = frame.contentDocument, w = kit()?.pageWidth;
+    if (!d || !d.documentElement) return;
+    d.documentElement.style.zoom = w ? String(Math.min(1, (frame.clientWidth - 24) / (w + 48))) : '';
+  };
+  return p;
+}
+function syncAttrs(a, b) {
+  for (const { name } of [...a.attributes]) if (!b.hasAttribute(name)) a.removeAttribute(name);
+  for (const { name, value } of [...b.attributes]) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+}
+function morph(a, b, doc) {
+  const an = a.childNodes, bn = b.childNodes;
+  for (let i = 0; i < bn.length; i++) {
+    const x = an[i], y = bn[i];
+    if (!x) { a.appendChild(doc.importNode(y, true)); continue; }
+    if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName) { a.replaceChild(doc.importNode(y, true), x); continue; }
+    if (x.nodeType !== 1) { if (x.nodeValue !== y.nodeValue) x.nodeValue = y.nodeValue; continue; }
+    if (x.isEqualNode(y)) continue;
+    syncAttrs(x, y);
+    morph(x, y, doc);
+  }
+  while (an.length > bn.length) a.removeChild(a.lastChild);
+}
+
+// the page / source / HTML views: one column per side (two in compare mode)
+const P = {}, srcPre = {}, htmlPre = {}, sideStatus = {};
+function buildViews() {
+  for (const v of ['pageView', 'srcView', 'htmlView']) { $(v).replaceChildren(); $(v).classList.toggle('two', compare); }
+  for (const s of sides()) {
+    const head = () => {
+      const h = el('div', 'sidehead');
+      h.append(el('span', 'tag ' + s, LABEL[s]));
+      return h;
+    };
+    const ph = head();
+    sideStatus[s] = el('span', 'st');
+    const open = el('button', null, 'Open ↗'); open.title = 'Open this version in a new tab';
+    const dl = el('button', null, 'Download'); dl.title = 'Download this version as .html';
+    open.onclick = () => openVersion(s); dl.onclick = () => downloadVersion(s);
+    ph.append(sideStatus[s], open, dl);
+    const frame = el('iframe', 'frame');
+    frame.title = LABEL[s] + ' page preview';
+    frame.setAttribute('sandbox', 'allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+    const col = el('div', 'side'); col.append(ph, frame); $('pageView').append(col);
+    P[s] = makePreview(frame);
+    P[s].reset('');
+    for (const [view, store, what] of [['srcView', srcPre, s === 'hp' ? 'what Claude wrote (hp+)' : 'what Claude wrote (HTML)'], ['htmlView', htmlPre, 'the page HTML']]) {
+      const c = el('div', 'side'), h = head();
+      h.append(el('span', 'st', what));
+      store[s] = el('pre', 'code');
+      c.append(h, store[s]); $(view).append(c);
+    }
+  }
+}
+window.addEventListener('resize', () => { for (const s of sides()) P[s]?.fit(); });
+function openVersion(s) { const v = versions[current]?.[s]; if (v && conv) window.open(`/p/${conv}/${v.n}.${s === 'plain' ? 'plain.' : ''}html`, '_blank', 'noopener'); }
+function downloadVersion(s) {
+  const v = versions[current]?.[s];
+  if (!v) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([v.html], { type: 'text/html' }));
+  a.download = (v.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'page') + (s === 'plain' ? '-plain' : '') + '.html';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ---------- tabs ----------
+function paintTab() {
+  $('pageView').hidden = tab !== 'page';
+  $('srcView').hidden = tab !== 'src';
+  $('htmlView').hidden = tab !== 'html';
+  $('libView').hidden = tab !== 'lib';
+  for (const s of sides()) {
+    const v = streaming || current < 0 ? live[s] : (versions[current]?.[s] || { src: '', html: '' });
+    if (tab === 'src') { srcPre[s].textContent = v.src || '(nothing yet)'; if (streaming) srcPre[s].scrollTop = 1e9; }
+    if (tab === 'html') htmlPre[s].textContent = v.html || '(nothing yet)';
+  }
+  if (tab === 'lib') openLib();
+}
+for (const b of document.querySelectorAll('.tab')) b.onclick = () => {
+  tab = b.dataset.tab;
+  for (const x of document.querySelectorAll('.tab')) x.classList.toggle('on', x === b);
+  paintTab();
+};
+let tabRaf = 0;
+const paintTabSoon = () => { if ((tab === 'src' || tab === 'html') && !tabRaf) tabRaf = requestAnimationFrame(() => { tabRaf = 0; paintTab(); }); };
+
+// ---------- chat ----------
+function emptyState() {
+  const box = el('div', 'empty');
+  box.append(el('p', null, compare
+    ? 'Compare mode: every message runs twice, side by side — hp+ (left) and plain HTML (right), same model, effort and instructions' + '. The plain side rewrites the whole page on every reply.'
+    : 'Describe a page and watch it build. Claude writes hp+ (compact widgets + markup); this app renders it to HTML as it streams, through your own Claude login.'));
+  for (const ex of kit().examples) {
+    const b = el('button', null, ex);
+    b.type = 'button';
+    b.onclick = () => { $('input').value = ex; send(); };
+    box.append(b);
+  }
+  $('msgs').replaceChildren(box);
+}
+function setReadOnly(why) {
+  readOnly = why;
+  $('note').hidden = !why; $('note').textContent = why || '';
+  $('input').disabled = $('send').disabled = !!why;
+}
+function newChat() {
+  if (busy) return;
+  conv = null; compare = $('compare').checked; versions = []; current = -1; live = { hp: { src: '', html: '' }, plain: { src: '', html: '' } };
+  localStorage.removeItem('hpchat.conv');
+  savePrefs();
+  setReadOnly(null);
+  showHistory(false);
+  buildViews();
+  $('live').textContent = '';
+  emptyState();
+  paintTab();
+  $('input').focus();
+}
+$('new').onclick = newChat;
+$('kit').onchange = () => { newChat(); if (tab === 'lib') openLib(true); };
+$('compare').onchange = newChat;
+
+function select(i) {
+  if (busy || !versions[i]) return;
+  current = i;
+  for (const m of document.querySelectorAll('.msg.bot')) m.classList.toggle('active', Number(m.dataset.v) === i);
+  for (const s of sides()) { P[s].reset(versions[i][s]?.html || ''); sideStatus[s].textContent = versions[i][s] ? `version ${i + 1}` : 'no page'; }
+  $('live').textContent = `version ${i + 1} of ${versions.length}`;
+  paintTab();
+}
+
+const modelName = (m) => m.replace('claude-', '').replace(/-(\d+)-(\d+)$/, ' $1.$2').replace(/^./, (c) => c.toUpperCase());
+function statsLine(s) {
+  const size = s.side === 'plain'
+    ? `HTML typed ${kb(s.typedChars)} → page ${kb(s.htmlChars)}`
+    : `hp+ ${kb(s.hpChars)}${s.keptChars > 0 ? ` (+ ${kb(s.keptChars)} kept from the last version)` : ''} → page HTML ${kb(s.htmlChars)} (${(s.htmlChars / Math.max(1, s.hpChars)).toFixed(1)}×, template CSS not counted)`;
+  const parts = [
+    `<b>${modelName(s.model)}</b>`,
+    `${sec(s.wallMs)} total · first content ${s.firstPaintMs ? sec(s.firstPaintMs) : '—'}`,
+    `${fmtN(s.outputTokens)} output tok${s.thinkingTokens ? ` (${fmtN(s.thinkingTokens)} thinking)` : ''} · ${fmtN(s.inputTokens)} in${s.toolCalls ? ` · ${s.toolCalls} lookup${s.toolCalls > 1 ? 's' : ''}` : ''}`,
+    size,
+  ];
+  if (s.costUsd != null) parts.push(`API-price equivalent $${s.costUsd.toFixed(3)} (billed to your Claude plan)`);
+  if (s.auth && s.auth !== 'none') parts.push(`⚠ used ${s.auth}, not your Claude login`);
+  return parts.join('<br>');
+}
+const pct = (a, b) => { if (!b) return ''; const d = Math.round((a / b - 1) * 100); return `${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d)}%`; };
+function compareLine(h, p) {
+  if (!h || !p) return null;
+  const box = el('div', 'cmp');
+  const bits = [];
+  if (h.costUsd != null && p.costUsd != null) bits.push(`cost <b>$${h.costUsd.toFixed(3)}</b> vs $${p.costUsd.toFixed(3)} (<b>${pct(h.costUsd, p.costUsd)}</b>)`);
+  bits.push(`time <b>${sec(h.wallMs)}</b> vs ${sec(p.wallMs)} (<b>${pct(h.wallMs, p.wallMs)}</b>)`);
+  bits.push(`output tokens <b>${fmtN(h.outputTokens)}</b> vs ${fmtN(p.outputTokens)} (<b>${pct(h.outputTokens, p.outputTokens)}</b>)`);
+  if (h.firstPaintMs && p.firstPaintMs) bits.push(`first content ${sec(h.firstPaintMs)} vs ${sec(p.firstPaintMs)}`);
+  box.innerHTML = `<b>hp+ vs plain HTML</b> (this turn): ${bits.join(' · ')}`;
+  return box;
+}
+function problemsBox(problems, side) {
+  const d = el('details', 'problems');
+  d.append(el('summary', null, `${problems.length} ${side === 'plain' ? 'HTML' : 'renderer'} problem${problems.length > 1 ? 's' : ''}`));
+  const ul = el('ul');
+  for (const p of problems.slice(0, 20)) ul.append(el('li', null, p));
+  d.append(ul);
+  if (!compare) {
+    const fix = el('button', null, 'Ask Claude to fix them');
+    fix.type = 'button';
+    fix.onclick = (e) => { e.stopPropagation(); $('input').value = 'The renderer reported these problems. Fix them and keep everything else the same:\n' + problems.slice(0, 20).map((p) => '- ' + p).join('\n'); send(); };
+    d.append(fix);
+  }
+  d.onclick = (e) => e.stopPropagation();
+  return d;
+}
+/** One side's part of a bot message: tag (compare mode), say, status, stats. */
+function partOf(bot, s) {
+  const part = el('div', 'part');
+  if (compare) part.append(el('span', 'tag ' + s, LABEL[s]));
+  const say = el('div', 'say'), status = el('div', 'status'), stats = el('div', 'stats');
+  part.append(say, status, stats);
+  bot.append(part);
+  return { part, say, status, stats };
+}
+function fillPart(x, r, s) {
+  x.say.textContent = r.say.join('\n') || 'Here is the page.';
+  x.status.textContent = '';
+  x.stats.innerHTML = statsLine(r.stats);
+  if (r.problems.length) x.stats.after(problemsBox(r.problems, s));
+}
+function addBot(i) {
+  const bot = el('div', 'msg bot');
+  bot.dataset.v = String(i);
+  bot.onclick = () => select(Number(bot.dataset.v));
+  $('msgs').append(bot);
+  return bot;
+}
+const titleOf = (html) => (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'page';
+
+/** One side's turn: streams into its preview and its part of the bot message; resolves to the finished version or null. */
+async function runSide(s, message, x, ctrl) {
+  let t0 = Date.now(), gotPage = false;
+  const setStatus = (t) => { x.status.innerHTML = '<span class="dot"></span>'; x.status.append(t); sideStatus[s].textContent = t; };
+  setStatus('starting Claude…');
+  try {
+    const res = await fetch('/api/turn', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-hpchat-token': C.token },
+      body: JSON.stringify({ conv, side: s, kit: $('kit').value, compare, model: $('model').value, effort: $('effort').value, message }),
+      signal: ctrl.signal,
+    });
+    if (res.status === 403) throw new Error('The chat server was restarted: reload this page (your chats are saved).');
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = '';
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let at;
+      while ((at = buf.indexOf('\n\n')) >= 0) {
+        const frameText = buf.slice(0, at); buf = buf.slice(at + 2);
+        const event = frameText.match(/^event: (.*)$/m)?.[1];
+        const data = JSON.parse(frameText.match(/^data: (.*)$/m)?.[1] ?? 'null');
+        if (event === 'start') { t0 = Date.now(); }
+        else if (event === 'init') setStatus(data.auth === 'none' ? 'connected to your Claude login…' : `connected (${data.auth})…`);
+        // Opus sends its thinking with the text hidden (0 chars): say so, the timer above the preview keeps counting
+        else if (event === 'thinking') setStatus(data.chars ? `thinking… (${fmtN(data.chars)} chars)` : 'thinking… (Claude keeps its thinking hidden; see the timer above the preview)');
+        else if (event === 'delta') {
+          live[s].src += data.d;
+          if (!gotPage) setStatus(`writing… (${live[s].src.split('\n').length} lines)`);
+          paintTabSoon();
+        } else if (event === 'say') x.say.textContent = data.say.join('\n');
+        else if (event === 'restart') { live[s].src = ''; setStatus('looking up components…'); }
+        else if (event === 'status') setStatus(data.text);
+        else if (event === 'page') {
+          if (!gotPage) { gotPage = true; setStatus('writing the page…'); }
+          live[s].html = data.html;
+          P[s].show(data.html);
+          paintTabSoon();
+        } else if (event === 'done') {
+          live[s].html = data.html;
+          P[s].show(data.html);
+          fillPart(x, data, s);
+          sideStatus[s].textContent = `done in ${sec(Date.now() - t0)}`;
+          return { n: data.n, html: data.html, src: live[s].src, title: titleOf(data.html), stats: data.stats };
+        } else if (event === 'error') {
+          throw new Error(data.message === 'stopped' ? 'stopped' : data.message);
+        }
+      }
+    }
+    throw new Error('the connection closed before the page was done');
+  } catch (e) {
+    const stopped = e.name === 'AbortError' || e.message === 'stopped';
+    x.status.replaceChildren(el('span', 'err', stopped ? 'Stopped.' : 'Error: ' + e.message));
+    sideStatus[s].textContent = stopped ? 'stopped' : 'error';
+    return null;
+  }
+}
+
+async function send(ev) {
+  if (ev) ev.preventDefault();
+  const message = $('input').value.trim();
+  if (!message || busy || readOnly) return;
+  showHistory(false);
+  try {
+    if (!conv) { const r = await (await api('/api/new', { kit: $('kit').value, compare })).json(); conv = r.conv; localStorage.setItem('hpchat.conv', conv); $('msgs').replaceChildren(); }
+  } catch (e) { $('msgs').append(el('div', 'err', e.message)); return; }
+  $('input').value = '';
+  $('msgs').append(el('div', 'msg user', message));
+  const bot = addBot(versions.length);
+  const parts = Object.fromEntries(sides().map((s) => [s, partOf(bot, s)]));
+  $('msgs').scrollTop = 1e9;
+
+  busy = streaming = true;
+  $('send').hidden = true; $('stop').hidden = false; for (const id of ['kit', 'new', 'compare', 'chats']) $(id).disabled = true;
+  for (const m of document.querySelectorAll('.msg.bot')) m.classList.remove('active');
+  live = { hp: { src: '', html: '' }, plain: { src: '', html: '' } };
+  for (const s of sides()) P[s].follow = true;
+  paintTab();
+  ctrls = sides().map(() => new AbortController());
+  const t0 = Date.now();
+  const tick = setInterval(() => { $('live').textContent = `${compare ? 'both sides' : 'writing'} · ${sec(Date.now() - t0)}`; }, 200);
+  const done = await Promise.all(sides().map((s, i) => runSide(s, message, parts[s], ctrls[i])));
+  clearInterval(tick);
+  const v = Object.fromEntries(sides().map((s, i) => [s, done[i]]));
+  versions.push(v);
+  current = versions.length - 1;
+  if (compare) { const line = compareLine(v.hp?.stats, v.plain?.stats); if (line) bot.append(line); }
+  bot.classList.add('active');
+  busy = streaming = false;
+  $('live').textContent = `version ${current + 1} of ${versions.length}`;
+  $('send').hidden = false; $('stop').hidden = true; for (const id of ['kit', 'new', 'compare', 'chats']) $(id).disabled = false;
+  paintTab();
+  $('msgs').scrollTop = 1e9;
+  $('input').focus();
+}
+$('composer').onsubmit = send;
+$('input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) send(e); });
+$('stop').onclick = () => {
+  for (const c of ctrls) c.abort();
+  if (conv) api('/api/stop', { conv }).catch(() => {});
+};
+
+// ---------- saved chats ----------
+function showHistory(on) {
+  $('history').hidden = !on; $('msgs').hidden = on;
+  $('chats').classList.toggle('on', on);
+}
+$('chats').onclick = async () => {
+  if (!$('history').hidden) return showHistory(false);
+  showHistory(true);
+  $('history').replaceChildren(el('div', 'status', 'loading…'));
+  try {
+    const { chats } = await (await api('/api/chats')).json();
+    if (!chats.length) return $('history').replaceChildren(el('div', 'empty', 'No saved chats yet.'));
+    $('history').replaceChildren(...chats.map((c) => {
+      const b = el('button', 'chat-item' + (c.id === conv ? ' cur' : ''));
+      b.type = 'button';
+      b.append(el('span', 't', c.title || '(no message)'));
+      const cost = c.costPlain != null ? `hp+ $${c.costHp.toFixed(2)} · plain $${c.costPlain.toFixed(2)}` : `$${c.costHp.toFixed(2)}`;
+      b.append(el('span', 'm', `${c.kit}${c.compare ? ' · compare' : ''} · ${c.turns} turn${c.turns === 1 ? '' : 's'} · ${new Date(c.updated).toLocaleString()} · ${cost}`));
+      b.onclick = () => loadChat(c.id);
+      return b;
+    }));
+  } catch (e) { $('history').replaceChildren(el('div', 'err', e.message)); }
+};
+async function loadChat(id) {
+  if (busy) return;
+  let d;
+  try { d = await (await api('/api/chat', { id })).json(); } catch (e) { localStorage.removeItem('hpchat.conv'); return; }
+  conv = d.id; compare = d.compare;
+  $('kit').value = d.kit; $('compare').checked = d.compare; savePrefs();
+  localStorage.setItem('hpchat.conv', conv);
+  showHistory(false);
+  buildViews();
+  setReadOnly(d.readOnly);
+  versions = []; current = -1;
+  $('msgs').replaceChildren();
+  for (const t of d.turns) {
+    $('msgs').append(el('div', 'msg user', t.message));
+    const bot = addBot(versions.length);
+    const v = {};
+    for (const s of sides()) {
+      const x = partOf(bot, s), r = t[s];
+      if (r) { fillPart(x, r, s); v[s] = { n: t.n, html: r.html, src: r.src, title: titleOf(r.html), stats: r.stats }; }
+      else x.status.append(el('span', 'err', 'No page (stopped or failed).'));
+    }
+    if (compare) { const line = compareLine(v.hp?.stats, v.plain?.stats); if (line) bot.append(line); }
+    versions.push(v);
+  }
+  if (versions.length) select(versions.length - 1); else emptyState();
+  $('msgs').scrollTop = 1e9;
+  if (tab === 'lib') openLib(true);
+}
+
+// ---------- library: every widget and component of the kit, rendered live ----------
+let lib = { kit: null, entries: [], sel: null, edited: false, watching: false };
+async function openLib(force) {
+  if (lib.kit === $('kit').value && !force) return;
+  lib.kit = $('kit').value;
+  try { lib.entries = (await (await api('/api/lib', { kit: lib.kit })).json()).entries; } catch (e) { $('libItems').replaceChildren(el('div', 'err', e.message)); return; }
+  paintLibList();
+  const keep = lib.entries.find((e) => e.name === lib.sel?.name);
+  pickLib(keep || lib.entries.find((e) => e.kind === 'component') || lib.entries[0], !!keep && lib.edited);
+  watchLib();
+}
+function paintLibList() {
+  const q = $('libSearch').value.trim().toLowerCase();
+  const hit = (e) => !q || (e.name + ' ' + e.about + ' ' + e.signature).toLowerCase().includes(q);
+  const box = $('libItems');
+  box.replaceChildren();
+  for (const [kind, title] of [['component', 'Components (hp+ files)'], ['widget', 'Widgets (code)']]) {
+    const xs = lib.entries.filter((e) => e.kind === kind && hit(e));
+    if (!xs.length) continue;
+    box.append(el('h4', null, `${title} · ${xs.length}`));
+    for (const e of xs) {
+      const b = el('button', 'lib-item' + (lib.sel?.name === e.name ? ' on' : ''));
+      b.type = 'button';
+      b.append(el('b', null, e.kind === 'component' ? (e.signature.startsWith('{{') ? `{{${e.name}}}` : '+' + e.name) : e.name), el('span', null, e.about));
+      b.onclick = () => pickLib(e);
+      box.append(b);
+    }
+  }
+}
+$('libSearch').oninput = paintLibList;
+function pickLib(e, keepEdit) {
+  if (!e) return;
+  lib.sel = e;
+  paintLibList();
+  const h = $('libHead');
+  h.replaceChildren(el('div', 'sig', e.signature), el('div', 'ab', e.about));
+  const fl = el('div', 'fl');
+  fl.innerHTML = `${e.kind === 'component' ? 'component, written in hp+' : 'widget, written in code'} · <b></b>`;
+  fl.querySelector('b').textContent = e.file;
+  h.append(fl);
+  $('libDef').textContent = e.source || `${e.name} is a code widget (src/kits/${e.kit}.tsx); its catalogue example lives in ${e.file}.`;
+  if (!keepEdit) { $('libSrc').value = e.example || (e.kind === 'component' ? (e.signature.startsWith('{{') ? `p {{${e.name}}} inside text` : '+' + e.name) : e.name); lib.edited = false; }
+  renderLib();
+}
+let libTimer = 0, libSeq = 0;
+$('libSrc').oninput = () => { lib.edited = true; clearTimeout(libTimer); libTimer = setTimeout(renderLib, 250); };
+async function renderLib() {
+  const seq = ++libSeq;
+  try {
+    const r = await (await api('/api/lib/render', { kit: lib.kit, hp: `@title ${lib.sel?.name || 'library'}\n${$('libSrc').value}` })).json();
+    if (seq !== libSeq) return;
+    $('libFrame').srcdoc = r.html;
+    $('libProblems').hidden = !r.problems.length;
+    $('libProblems').textContent = r.problems.slice(0, 4).join(' · ');
+  } catch (e) { $('libProblems').hidden = false; $('libProblems').textContent = e.message; }
+}
+$('libFrame').addEventListener('load', () => {
+  const d = $('libFrame').contentDocument, w = kit()?.pageWidth;
+  if (d?.documentElement && w) d.documentElement.style.zoom = String(Math.min(1, ($('libFrame').clientWidth - 24) / (w + 48)));
+});
+async function watchLib() {
+  if (lib.watching) return;
+  lib.watching = true;
+  try {
+    const res = await api('/api/lib/watch');
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = '';
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let at;
+      while ((at = buf.indexOf('\n\n')) >= 0) {
+        const f = buf.slice(0, at); buf = buf.slice(at + 2);
+        if (/^event: changed$/m.test(f)) {
+          const files = JSON.parse(f.match(/^data: (.*)$/m)[1]).files;
+          $('live').textContent = `library changed: ${files.map((x) => x.split('/').pop()).join(', ')}`;
+          lib.kit = null; // reload the list; the edited example stays, an untouched one is read again
+          if (tab === 'lib') openLib(true);
+        }
+      }
+    }
+  } catch {}
+  lib.watching = false;
+}
+
+// ---------- start: the last open chat, if any ----------
+compare = $('compare').checked;
+buildViews();
+const last = localStorage.getItem('hpchat.conv');
+newChat();
+if (last) loadChat(last);
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+@component faq
+@about One question and answer that opens on click (no script). Stack several for an FAQ.
+@args question|answer
+@use +faq Can I cancel any time?|Yes. Open Settings, then Billing, then Cancel plan.
+@css
+.faq{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:650;list-style:none}
+.faq summary::after{content:"+";float:right;color:var(--muted)}.faq[open] summary::after{content:"−"}.faq p{margin:.6em 0 0;color:var(--muted)}
+@end
+@macro faq
+details.faq
+ summary $1
+ p $2
+@end

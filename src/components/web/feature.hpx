@@ -1,0 +1,14 @@
+@component feature
+@about A feature or benefit card: emoji or symbol, short title, one or two sentences. Put several in .grid.g3.
+@args icon|title|text
+@use +feature ⚡|Fast setup|Connect your bank and get your first report the next morning.
+@css
+.feature .ic{font-size:1.6rem;line-height:1;margin-bottom:.5em}
+.feature h3{margin-bottom:.3em}
+@end
+@macro feature
+.feature.card.lift
+ .ic $1
+ h3 $2
+ p.muted $3
+@end

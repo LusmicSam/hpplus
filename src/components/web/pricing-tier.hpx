@@ -1,0 +1,21 @@
+@component pricing-tier
+@about A pricing plan card: plan name, who it is for, price, period, three features and a button. Put three in .grid.g3.
+@args plan|for whom|price|period|feature 1|feature 2|feature 3|button
+@use +pricing-tier Pro|For growing teams|$29|/ month|Unlimited projects|Priority support|Single sign-on|Start free trial
+@css
+.ptier{display:flex;flex-direction:column;gap:.4em}
+.ptier .price{font:700 2.4rem/1 var(--display);margin:.3em 0}.ptier .price small{font:500 .9rem var(--font);color:var(--muted)}
+.ptier ul{list-style:none;padding:0;margin:.6em 0 1.2em;display:grid;gap:.45em}.ptier li::before{content:"✓ ";color:var(--good);font-weight:700}
+.ptier .btn{margin-top:auto;text-align:center}
+@end
+@macro pricing-tier
+.ptier.card.lift
+ h3 $1
+ p.muted $2
+ .price $3 <small>$4</small>
+ ul
+  li $5
+  li $6
+  li $7
+ a.btn[href=#] $8
+@end

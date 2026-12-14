@@ -1,0 +1,10 @@
+@component wave-divider
+@about A soft wave across the full width, between two sections of different colours. Colour = the next section's background.
+@args colour
+@use +wave-divider var(--surface)
+@css
+.wave{display:block;width:100%;height:56px;margin:-1px 0}
+@end
+@macro wave-divider
+< <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 80 480 0 720 40s480 40 720 0V80H0z" fill="$1"/></svg>
+@end

@@ -1,0 +1,4 @@
+@component icon-arrow-up-right
+@about Icon: a diagonal arrow (external link, growth). Line icon in the text's colour and size, used inside text.
+@use p {{icon-arrow-up-right}} Next to some text
+@inline icon-arrow-up-right <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>

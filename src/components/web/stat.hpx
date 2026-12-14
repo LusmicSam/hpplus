@@ -1,0 +1,12 @@
+@component stat
+@about One big number with a short label under it, for a row of headline figures. Put several in .grid.g4 or .row.
+@args number|label
+@use +stat 1,240|shops use it every day
+@css
+.stat b{display:block;font:700 2.2rem/1.1 var(--display);color:var(--accent)}.stat span{color:var(--muted);font-size:.9rem}
+@end
+@macro stat
+.stat
+ b $1
+ span $2
+@end

@@ -1,0 +1,9 @@
+@component orbit-art
+@about Abstract hero art: rings with coloured dots in the theme colours, for the visual side of a hero or split section.
+@use +orbit-art
+@css
+.orbit{width:100%;max-width:420px;display:block;margin:auto;color:var(--fg)}
+@end
+@macro orbit-art
+< <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" opacity=".22"><circle cx="200" cy="200" r="80"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="190"/></g><circle cx="200" cy="200" r="38" fill="var(--accent)"/><circle cx="280" cy="200" r="10" fill="var(--c2)"/><circle cx="200" cy="60" r="7" fill="var(--c3)"/><circle cx="60" cy="235" r="12" fill="var(--c4)"/><circle cx="330" cy="330" r="6" fill="var(--accent)"/></svg>
+@end

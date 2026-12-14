@@ -1,0 +1,4 @@
+@component icon-globe
+@about Icon: a globe (worldwide, language, web). Line icon in the text's colour and size, used inside text.
+@use p {{icon-globe}} Next to some text
+@inline icon-globe <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>

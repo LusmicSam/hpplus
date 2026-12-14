@@ -1,0 +1,4 @@
+@component icon-trend-up
+@about Icon: a rising line with an arrow (growth, revenue up). Line icon in the text's colour and size, used inside text.
+@use p {{icon-trend-up}} Next to some text
+@inline icon-trend-up <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
